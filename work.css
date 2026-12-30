@@ -1,0 +1,13 @@
+#work h2{margin-bottom:14px}
+#work>a{display:inline-block;margin-bottom:28px;font-size:14px}
+.study{grid-template-columns:39% 55%;align-items:center;border-top:1px solid #dae2ec;padding:36px 0}
+.study h3{font-size:clamp(28px,2.6vw,37px);letter-spacing:-.03em}
+.demo{text-align:center;background:#f5f8fc;border-radius:14px;padding:12px 4%;min-width:0}
+.frame{display:none;width:100%;font:14px Arial}
+.frame.active{display:block}
+.demo button{background:white;color:#294264;border:1px solid #ccd9ec;cursor:pointer;border-radius:6px;padding:8px 13px;margin:3px;font-size:14px}
+.demo button:hover{border-color:#185dd1}
+.demo button[aria-pressed=true]{background:#185dd1;color:white;border-color:#185dd1}
+.demo p{font-size:15px;line-height:1.5;min-height:4.5em;margin:14px auto 0;max-width:490px}
+@media(max-width:950px){.demo{margin-top:18px}.study{max-width:670px;margin:auto}}
+@media(max-width:540px){.demo{padding:12px 2%;margin-inline:-3%}.frame{font-size:16px}.demo button{font-size:13px;padding:8px;margin:2px}.demo p{min-height:6em}}
