@@ -1,98 +1,61 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MCP Tutorial</title><style>body{max-width:740px;padding:5%;margin:auto;color:#172337;font:18px/1.65 Arial}pre,table{display:block;overflow:auto;background:#eff5ff;padding:15px}img{max-width:100%}</style><a href="index.html">← Portfolio</a>
-<h1 id="seedling-level-1-the-basics--what-is-mcp">🌱 Level 1: The Basics
-– What is MCP?</h1>
-<p><strong>🧠 Imagine Talking to an AI</strong></p>
-<p>When you chat with ChatGPT, your messages don’t exist in isolation —
-it need context to understand what you’re talking about. That’s where
-<strong>Model Context Protocol (MCP)</strong> comes in.</p>
-<p><strong>MCP = a way to define and manage the context that an AI model
-uses to respond to you.</strong></p>
-<p>It’s kind of like:</p>
-<ul>
-<li>Setting the <strong>scene</strong> before a conversation</li>
-<li>Providing the <strong>backstory, goals,</strong> and
-<strong>rules</strong></li>
-<li>Giving the model a memory of what’s relevant <strong>in this
-session</strong></li>
-</ul>
-<h2 id="beverage_box-example-simple"><strong>🧃 Example
-(Simple)</strong></h2>
-<p>Let’s say you're building an AI assistant for a coffee shop.</p>
-<p>With MCP, you could tell the model:</p>
-<pre><code>SYSTEM INSTRUCTIONS:
-You are a helpful assistant for a local coffee shop. Be friendly and concise.
-
-CONTEXT:
-The user is a barista trying to manage daily orders and inventory.
-
-GOALS:
-Help the user track orders, suggest drinks, and restock supplies.</code></pre>
-<p>This is all part of the <strong>Model Context Protocol</strong> — it
-gives the AI a "head start" in knowing how to behave and what to care
-about.</p>
-<br />
-
-<h1 id="hammer_and_wrench-level-2-intermediate--why-mcp-matters">🛠️
-Level 2: Intermediate – Why MCP Matters</h1>
-<p>As you build more complex AI apps, you want:</p>
-<ul>
-<li>Better <strong>control</strong> over what the model knows and how it
-acts</li>
-<li>Clear <strong>structure</strong> to pass information</li>
-<li>Ability to manage <strong>long or changing
-conversations</strong></li>
-</ul>
-<p>MCP helps solve that by creating a standard format for defining:</p>
-<ol type="1">
-<li><strong>Who the model is</strong> (its role/personality)</li>
-<li><strong>What it knows so far</strong> (context or documents)</li>
-<li><strong>What it's supposed to do</strong> (instructions or
-tasks)</li>
-<li><strong>What tools it can use</strong> (functions, APIs, etc.)</li>
-</ol>
-<h2 id="beverage_box-example-medium"><strong>🧃 Example
-(Medium)</strong></h2>
-<p>You're making an AI customer support agent for an online store.</p>
-<p>With MCP:</p>
-<pre><code>{
-  &quot;system&quot;: &quot;You are a customer support agent for GlowGadgets, a tech store.&quot;,
-  &quot;user&quot;: &quot;Hi, I need help with my order.&quot;,
-  &quot;context&quot;: {
-    &quot;order_id&quot;: &quot;GG-2038&quot;,
-    &quot;customer_name&quot;: &quot;Jamie&quot;,
-    &quot;status&quot;: &quot;Shipped&quot;,
-    &quot;shipping_date&quot;: &quot;June 18&quot;
-  },
-  &quot;tools&quot;: [&quot;trackOrder()&quot;, &quot;cancelOrder()&quot;, &quot;initiateRefund()&quot;]
-}</code></pre>
-<p>The AI now has all it needs to respond smartly — <strong>without
-having to guess</strong> everything from scratch.</p>
-<br />
-
-<h1 id="rocket-level-3-advanced--mcp-in-practice">🚀 Level 3: Advanced –
-MCP in Practice</h1>
-<p>If you're building with <strong>OpenAI's APIs</strong> (like
-chat.completions or functions), MCP helps you
-<strong>standardize</strong> how context is structured, stored, and
-sent.</p>
-<p><strong>Real-World Use Case:</strong></p>
-<ol type="1">
-<li><strong>Persistent memory</strong>: Save context between sessions
-(e.g., "User prefers dark roast coffee")</li>
-<li><strong>Multimodal context</strong>: Include images, documents, or
-structured data</li>
-<li><strong>Tool use orchestration</strong>: Say the model can use APIs
-(like a calculator or database) — MCP helps define those tools in
-context.</li>
-</ol>
-<p><strong>🔧 Bonus Tip: MCP = Protocol, Not a Product</strong></p>
-<p>MCP is <strong>not a tool or product</strong> — it’s a
-<strong>standardized way of shaping the context</strong> you send to
-models. You can implement MCP in your app logic, your API calls, or even
-your prompt engineering style.</p>
-<p><strong>🧠 Recap</strong> | Level | What You Learn | | ------------ |
--------------------------------------------------------------------------
-| | Basic | MCP helps define AI’s context, instructions, and goals | |
-Intermediate | You can structure user roles, tools, memory, and more | |
-Advanced | MCP allows advanced orchestration, tool use, memory, and
-multimodal input |</p>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How an MCP tool call works · Inthiyaz Basha Kattubadi</title>
+<style>
+body{max-width:760px;margin:auto;padding:32px 6% 70px;background:#fcfcfa;color:#172337;font:17px/1.62 Arial,sans-serif}
+a,small,code{color:#185ac2}small{display:block;margin-top:52px;font:13px monospace;letter-spacing:.08em}
+h1,h2{font:normal clamp(38px,6vw,60px)/1.09 Georgia;letter-spacing:-.04em;margin:15px 0}
+h2{font-size:32px;margin-top:40px}p,dd{color:#445269}section{padding:clamp(16px,4vw,32px);border:1px solid #ccd8eb;background:#f1f6ff;border-radius:12px;margin:32px 0}
+h3{font:25px Georgia;margin:0 0 22px}nav{display:flex;flex-wrap:wrap;gap:8px}
+button{padding:10px 14px;border:1px solid #bccce5;background:white;border-radius:6px;color:#193862;cursor:pointer;font-size:14px}
+button[aria-pressed=true]{background:#185dd1;color:white}output{display:block;background:#172337;color:#cbf5e8;padding:16px;font:15px/1.6 monospace;overflow-wrap:anywhere;border-radius:6px}
+dt{font-weight:bold}dd{margin:3px 0 16px}footer{border-top:1px solid #ccd8eb;margin-top:34px;padding-top:18px;font-size:15px}
+</style>
+<a href="index.html#work">← Selected work</a>
+<main>
+<small>ENGINEERING ANALYTICS / INTERACTIVE GUIDE</small>
+<h1>How an MCP tool call works</h1>
+<p>Which pull requests are still open? A model can explain what a pull request is. To answer for your repository, it needs current data.</p>
+<p>The <strong>Model Context Protocol (MCP)</strong> gives AI applications a standard way to discover and use capabilities that servers expose. In this example, the AI application is the <strong>host</strong>. Its <strong>client</strong> exchanges messages with an MCP <strong>server</strong> that can query GitHub.</p>
+<section aria-label="Tool call simulation">
+<h3>“What’s open in the perception repo?”</h3>
+<nav aria-label="Choose a step">
+<button aria-pressed="true">1. Discover</button>
+<button aria-pressed="false">2. Call</button>
+<button aria-pressed="false">3. Result</button>
+<button aria-pressed="false">4. Answer</button>
+</nav>
+<div aria-live="polite">
+<p id="detail">The client sends a tools/list request. The server describes the tools it offers, including the inputs each one accepts.</p>
+<output>tools/list → list_pull_requests(repo, state)</output>
+</div>
+<p>Simulation with fictional data and abbreviated messages. No GitHub account is connected.</p>
+</section>
+<h2>What crosses the connection?</h2>
+<dl>
+<dt>Tools perform operations</dt><dd>A client can use <code>tools/call</code> to run a search or create an issue. The host should check permissions and seek confirmation for sensitive actions. The server must enforce access controls.</dd>
+<dt>Resources supply data</dt><dd>A server can expose a document such as a release checklist. The client can retrieve it by URI with <code>resources/read</code>.</dd>
+<dt>Prompts provide templates</dt><dd>A team might offer a reusable weekly report template. The client can request it with <code>prompts/get</code> and pass in a project name.</dd>
+</dl>
+<h2>Where does memory live?</h2>
+<p>Imagine asking the same question tomorrow. The host could save today’s results and compare them with a fresh lookup. A server could also offer a storage tool. MCP defines how the client communicates with that server. It doesn’t automatically save conversations, remember preferences or decide what goes into the model’s context.</p>
+</main>
+<footer>Official documentation · <a href="https://modelcontextprotocol.io/docs/learn/architecture">MCP architecture</a> · <a href="https://modelcontextprotocol.io/docs/learn/server-concepts">Server concepts</a></footer>
+<script>
+const detail=document.querySelector('#detail'),result=document.querySelector('output')
+const steps=[
+ [detail.textContent,result.textContent],
+ ['The model proposes a lookup. If the host allows it, the client sends the tool name and arguments to the server.','tools/call → list_pull_requests(repo="demo/perception", state="open")'],
+ ['The server queries GitHub with its authorized access and returns the matching pull requests to the client.','#42  Improve lane masks · open  |  #47  Fix radar timestamps · open'],
+ ['The host supplies the result to the model, which summarizes it for the user. This final sentence comes from the assistant.','Two pull requests are open. #42 improves lane masks and #47 fixes radar timestamps.']
+]
+const buttons=document.querySelectorAll('button')
+buttons.forEach((button,i)=>button.onclick=()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+ detail.textContent=steps[i][0]
+ result.textContent=steps[i][1]
+})
+</script>
+</html>
