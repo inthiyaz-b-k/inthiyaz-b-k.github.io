@@ -1,0 +1,98 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MCP Tutorial</title><style>body{max-width:740px;padding:5%;margin:auto;color:#172337;font:18px/1.65 Arial}pre,table{display:block;overflow:auto;background:#eff5ff;padding:15px}img{max-width:100%}</style><a href="index.html">← Portfolio</a>
+<h1 id="seedling-level-1-the-basics--what-is-mcp">🌱 Level 1: The Basics
+– What is MCP?</h1>
+<p><strong>🧠 Imagine Talking to an AI</strong></p>
+<p>When you chat with ChatGPT, your messages don’t exist in isolation —
+it need context to understand what you’re talking about. That’s where
+<strong>Model Context Protocol (MCP)</strong> comes in.</p>
+<p><strong>MCP = a way to define and manage the context that an AI model
+uses to respond to you.</strong></p>
+<p>It’s kind of like:</p>
+<ul>
+<li>Setting the <strong>scene</strong> before a conversation</li>
+<li>Providing the <strong>backstory, goals,</strong> and
+<strong>rules</strong></li>
+<li>Giving the model a memory of what’s relevant <strong>in this
+session</strong></li>
+</ul>
+<h2 id="beverage_box-example-simple"><strong>🧃 Example
+(Simple)</strong></h2>
+<p>Let’s say you're building an AI assistant for a coffee shop.</p>
+<p>With MCP, you could tell the model:</p>
+<pre><code>SYSTEM INSTRUCTIONS:
+You are a helpful assistant for a local coffee shop. Be friendly and concise.
+
+CONTEXT:
+The user is a barista trying to manage daily orders and inventory.
+
+GOALS:
+Help the user track orders, suggest drinks, and restock supplies.</code></pre>
+<p>This is all part of the <strong>Model Context Protocol</strong> — it
+gives the AI a "head start" in knowing how to behave and what to care
+about.</p>
+<br />
+
+<h1 id="hammer_and_wrench-level-2-intermediate--why-mcp-matters">🛠️
+Level 2: Intermediate – Why MCP Matters</h1>
+<p>As you build more complex AI apps, you want:</p>
+<ul>
+<li>Better <strong>control</strong> over what the model knows and how it
+acts</li>
+<li>Clear <strong>structure</strong> to pass information</li>
+<li>Ability to manage <strong>long or changing
+conversations</strong></li>
+</ul>
+<p>MCP helps solve that by creating a standard format for defining:</p>
+<ol type="1">
+<li><strong>Who the model is</strong> (its role/personality)</li>
+<li><strong>What it knows so far</strong> (context or documents)</li>
+<li><strong>What it's supposed to do</strong> (instructions or
+tasks)</li>
+<li><strong>What tools it can use</strong> (functions, APIs, etc.)</li>
+</ol>
+<h2 id="beverage_box-example-medium"><strong>🧃 Example
+(Medium)</strong></h2>
+<p>You're making an AI customer support agent for an online store.</p>
+<p>With MCP:</p>
+<pre><code>{
+  &quot;system&quot;: &quot;You are a customer support agent for GlowGadgets, a tech store.&quot;,
+  &quot;user&quot;: &quot;Hi, I need help with my order.&quot;,
+  &quot;context&quot;: {
+    &quot;order_id&quot;: &quot;GG-2038&quot;,
+    &quot;customer_name&quot;: &quot;Jamie&quot;,
+    &quot;status&quot;: &quot;Shipped&quot;,
+    &quot;shipping_date&quot;: &quot;June 18&quot;
+  },
+  &quot;tools&quot;: [&quot;trackOrder()&quot;, &quot;cancelOrder()&quot;, &quot;initiateRefund()&quot;]
+}</code></pre>
+<p>The AI now has all it needs to respond smartly — <strong>without
+having to guess</strong> everything from scratch.</p>
+<br />
+
+<h1 id="rocket-level-3-advanced--mcp-in-practice">🚀 Level 3: Advanced –
+MCP in Practice</h1>
+<p>If you're building with <strong>OpenAI's APIs</strong> (like
+chat.completions or functions), MCP helps you
+<strong>standardize</strong> how context is structured, stored, and
+sent.</p>
+<p><strong>Real-World Use Case:</strong></p>
+<ol type="1">
+<li><strong>Persistent memory</strong>: Save context between sessions
+(e.g., "User prefers dark roast coffee")</li>
+<li><strong>Multimodal context</strong>: Include images, documents, or
+structured data</li>
+<li><strong>Tool use orchestration</strong>: Say the model can use APIs
+(like a calculator or database) — MCP helps define those tools in
+context.</li>
+</ol>
+<p><strong>🔧 Bonus Tip: MCP = Protocol, Not a Product</strong></p>
+<p>MCP is <strong>not a tool or product</strong> — it’s a
+<strong>standardized way of shaping the context</strong> you send to
+models. You can implement MCP in your app logic, your API calls, or even
+your prompt engineering style.</p>
+<p><strong>🧠 Recap</strong> | Level | What You Learn | | ------------ |
+-------------------------------------------------------------------------
+| | Basic | MCP helps define AI’s context, instructions, and goals | |
+Intermediate | You can structure user roles, tools, memory, and more | |
+Advanced | MCP allows advanced orchestration, tool use, memory, and
+multimodal input |</p>
